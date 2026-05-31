@@ -1,0 +1,6 @@
+{
+  "name": "Local MD to DOCX Converter",
+  "description": "A secure, fully local browser-based tool to batch convert Markdown files to DOCX without leaving your device.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
