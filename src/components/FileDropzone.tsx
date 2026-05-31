@@ -40,10 +40,10 @@ export function FileDropzone({ onFilesSelected }: FileDropzoneProps) {
       }}
       onDragLeave={() => setIsHovered(false)}
       onDrop={handleDrop}
-      className={`relative w-full overflow-hidden rounded-2xl border-2 border-dashed transition-colors duration-300 ${
+      className={`relative w-full overflow-hidden rounded-[24px] border-2 transition-all duration-300 ${
         isHovered
-          ? "border-emerald-500 bg-emerald-50/50"
-          : "border-gray-200 bg-gray-50/50 hover:bg-gray-100 hover:border-gray-300"
+          ? "border-primary bg-primary-container"
+          : "border-outline border-dashed bg-surface hover:bg-surface-variant hover:border-outline-variant"
       }`}
     >
       <input
@@ -58,16 +58,16 @@ export function FileDropzone({ onFilesSelected }: FileDropzoneProps) {
         <motion.div
           animate={{ y: isHovered ? -5 : 0 }}
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className={`mb-4 flex h-16 w-16 items-center justify-center rounded-full ${
-            isHovered ? "bg-emerald-100 text-emerald-600" : "bg-white text-gray-400 shadow-sm"
+          className={`mb-5 flex h-16 w-16 items-center justify-center rounded-full ${
+            isHovered ? "bg-primary text-on-primary" : "bg-surface-variant text-on-surface-variant shadow-sm"
           }`}
         >
           <UploadCloud className="h-8 w-8" />
         </motion.div>
-        <h3 className="text-lg font-medium text-gray-900">
+        <h3 className={`text-xl font-medium ${isHovered ? "text-on-primary-container" : "text-on-surface"}`}>
           Drop your markdown files here
         </h3>
-        <p className="mt-2 text-sm text-gray-500 max-w-sm">
+        <p className={`mt-2 text-sm max-w-sm ${isHovered ? "text-on-primary-container/80" : "text-on-surface-variant"}`}>
           Drag and drop multiple .md files or click to browse. Files remain strictly local.
         </p>
       </div>
